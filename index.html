@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Turbina Pro</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Inter',sans-serif;
+}
+
+body{
+background:#030712;
+color:white;
+overflow-x:hidden;
+}
+
+/* APP */
+
+.app{
+padding:18px;
+padding-bottom:120px;
+}
+
+/* TOPO */
+
+.top{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:22px;
+}
+
+.menu,
+.notify{
+font-size:30px;
+cursor:pointer;
+position:relative;
+}
+
+.notify::after{
+content:"";
+position:absolute;
+top:2px;
+right:2px;
+width:9px;
+height:9px;
+border-radius:50%;
+background:#ff0033;
+}
+
+.logo{
+font-size:32px;
+font-weight:800;
+letter-spacing:2px;
+background:linear-gradient(
+90deg,
+#00d9ff,
+#7a5cff,
+#ff00ff
+);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+/* PESQUISA */
+
+.search{
+height:60px;
+background:#081120;
+border:1px solid #13263d;
+border-radius:22px;
+display:flex;
+align-items:center;
+padding:0 18px;
+margin-bottom:22px;
+}
+
+.search input{
+background:none;
+border:none;
+outline:none;
+width:100%;
+color:white;
+font-size:15px;
+margin-left:12px;
+}
+
+.search input::placeholder{
+color:#7c8ca8;
+}
+
+/* CARDS */
+
+.grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:16px;
+margin-bottom:22px;
+}
+
+.card{
+position:relative;
+background:#081120;
+border:1px solid #13263d;
+border-radius:28px;
+padding:22px;
+overflow:hidden;
+cursor:pointer;
+transition:.3s;
+}
+
+.card:hover{
+transform:translateY(-4px);
+}
+
+.card::before{
+content:"";
+position:absolute;
+width:140px;
+height:140px;
+border-radius:50%;
+top:-60px;
+left:-60px;
+filter:blur(25px);
+opacity:.25;
+}
+
+.blue::before{background:#00d9ff;}
+.pink::before{background:#ff00ff;}
+.purple::before{background:#7a5cff;}
+.yellow::before{background:#ffd000;}
+.green::before{background:#00ff66;}
+
+.card-icon{
+font-size:52px;
+margin-bottom:15px;
+}
+
+.card h3{
+font-size:20px;
+margin-bottom:6px;
+}
+
+.card p{
+font-size:14px;
+color:#8fa0bb;
+}
+
+/* PLAYER */
+
+.player{
+background:#081120;
+border-radius:30px;
+padding:18px;
+border:1px solid #13263d;
+margin-bottom:22px;
+}
+
+.player-top{
+display:flex;
+gap:16px;
+}
+
+.cover{
+width:120px;
+height:120px;
+border-radius:22px;
+overflow:hidden;
+position:relative;
+}
+
+.cover img{
+width:100%;
+height:100%;
+object-fit:cover;
+}
+
+.overlay{
+position:absolute;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+width:56px;
+height:56px;
+border-radius:50%;
+background:#00000090;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:26px;
+}
+
+.info h2{
+font-size:28px;
+color:#00d9ff;
+margin-bottom:10px;
+}
+
+.info h3{
+font-size:17px;
+margin-bottom:8px;
+}
+
+.info p{
+color:#92a4c1;
+}
+
+.progress{
+margin-top:16px;
+}
+
+.bar{
+height:6px;
+border-radius:20px;
+background:#1d2d46;
+overflow:hidden;
+margin-bottom:8px;
+}
+
+.fill{
+width:42%;
+height:100%;
+background:#00d9ff;
+}
+
+.time{
+display:flex;
+justify-content:space-between;
+font-size:13px;
+color:#8ea0bb;
+}
+
+.controls{
+display:flex;
+justify-content:space-around;
+align-items:center;
+margin-top:22px;
+font-size:28px;
+}
+
+.controls div{
+cursor:pointer;
+}
+
+.play{
+width:78px;
+height:78px;
+border-radius:50%;
+background:#00d9ff18;
+border:1px solid #00d9ff55;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:34px;
+box-shadow:0 0 30px #00d9ff55;
+}
+
+/* STATUS */
+
+.stats{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:12px;
+margin-bottom:22px;
+}
+
+.stat{
+background:#081120;
+border:1px solid #13263d;
+border-radius:24px;
+padding:15px;
+text-align:center;
+cursor:pointer;
+}
+
+.stat h4{
+font-size:12px;
+margin-bottom:12px;
+color:#8ea0bb;
+}
+
+.circle{
+width:72px;
+height:72px;
+border-radius:50%;
+margin:auto;
+margin-bottom:12px;
+border:6px solid #1b2c46;
+display:flex;
+align-items:center;
+justify-content:center;
+font-weight:700;
+font-size:16px;
+}
+
+.green-border{
+border-top-color:#00ff66;
+border-right-color:#00ff66;
+}
+
+.purple-border{
+border-top-color:#ff00ff;
+border-right-color:#ff00ff;
+}
+
+.yellow-border{
+border-top-color:#ffd000;
+border-right-color:#ffd000;
+}
+
+.stat p{
+font-size:13px;
+color:#92a4c1;
+}
+
+/* DOWNLOADS */
+
+.downloads{
+background:#081120;
+border-radius:28px;
+padding:18px;
+border:1px solid #13263d;
+}
+
+.download-header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:18px;
+}
+
+.download-header span{
+color:#00d9ff;
+cursor:pointer;
+}
+
+.item{
+display:flex;
+align-items:center;
+margin-bottom:18px;
+}
+
+.thumb{
+width:82px;
+height:82px;
+border-radius:18px;
+overflow:hidden;
+margin-right:14px;
+position:relative;
+}
+
+.thumb img{
+width:100%;
+height:100%;
+object-fit:cover;
+}
+
+.quality{
+position:absolute;
+bottom:6px;
+right:6px;
+background:#000;
+padding:4px 6px;
+border-radius:8px;
+font-size:11px;
+font-weight:700;
+color:#ffd000;
+}
+
+.item-info{
+flex:1;
+}
+
+.item-info h3{
+font-size:16px;
+margin-bottom:6px;
+}
+
+.item-info p{
+font-size:13px;
+color:#92a4c1;
+margin-bottom:10px;
+}
+
+.progress-mini{
+height:6px;
+background:#1d2d46;
+border-radius:20px;
+overflow:hidden;
+}
+
+.progress-mini div{
+height:100%;
+background:linear-gradient(
+90deg,
+#7a5cff,
+#ff00ff
+);
+}
+
+.pause{
+width:46px;
+height:46px;
+border-radius:50%;
+background:#13263d;
+display:flex;
+align-items:center;
+justify-content:center;
+margin-left:14px;
+cursor:pointer;
+}
+
+/* MENU */
+
+.bottom{
+position:fixed;
+bottom:0;
+left:0;
+width:100%;
+background:#050d1b;
+border-top:1px solid #13263d;
+display:flex;
+justify-content:space-around;
+padding:14px 0;
+z-index:999;
+}
+
+.nav{
+display:flex;
+flex-direction:column;
+align-items:center;
+font-size:13px;
+color:#92a4c1;
+position:relative;
+cursor:pointer;
+}
+
+.nav.active{
+color:#00d9ff;
+}
+
+.nav i{
+font-size:28px;
+margin-bottom:6px;
+font-style:normal;
+}
+
+.badge{
+position:absolute;
+top:-2px;
+right:6px;
+width:20px;
+height:20px;
+border-radius:50%;
+background:#ff0033;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:11px;
+font-weight:700;
+}
+
+/* TOAST */
+
+.toast{
+position:fixed;
+bottom:110px;
+left:50%;
+transform:translateX(-50%);
+background:#081120;
+padding:14px 20px;
+border-radius:16px;
+border:1px solid #00d9ff55;
+display:none;
+z-index:999999;
+}
+
+/* CONFIGURAÇÕES */
+
+.config-screen{
+position:fixed;
+top:0;
+right:-100%;
+width:100%;
+height:100%;
+background:#030712;
+overflow-y:auto;
+z-index:999999;
+padding:22px;
+transition:.35s;
+}
+
+.config-screen.active{
+right:0;
+}
+
+.config-top{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:25px;
+}
+
+.close-btn{
+font-size:30px;
+cursor:pointer;
+}
+
+.config-title{
+font-size:22px;
+color:#00d9ff;
+margin:25px 0 15px;
+font-weight:700;
+}
+
+.config-box{
+background:#081120;
+border:1px solid #13263d;
+border-radius:26px;
+overflow:hidden;
+margin-bottom:20px;
+}
+
+.config-item{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:20px;
+border-bottom:1px solid #13263d;
+cursor:pointer;
+}
+
+.config-item:last-child{
+border-bottom:none;
+}
+
+.left-config{
+display:flex;
+align-items:center;
+gap:15px;
+}
+
+.config-icon{
+width:50px;
+height:50px;
+border-radius:16px;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:24px;
+}
+
+.cyan{color:#00d9ff;}
+.pink{color:#ff00ff;}
+.green{color:#00ff66;}
+.yellow{color:#ffd000;}
+.orange{color:#ff8800;}
+.purple{color:#9d5cff;}
+.white{color:white;}
+
+.config-item h3{
+font-size:17px;
+margin-bottom:4px;
+}
+
+.config-item p{
+font-size:13px;
+color:#8ea0bb;
+}
+
+.clean-badge{
+background:#ffd000;
+color:#000;
+padding:10px 16px;
+border-radius:20px;
+font-weight:700;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="app">
+
+<!-- TOPO -->
+
+<div class="top">
+
+<div class="menu" onclick="showToast('Menu aberto')">
+☰
+</div>
+
+<div class="logo">
+TURBINA PRO
+</div>
+
+<div class="notify" onclick="showToast('3 notificações')">
+🔔
+</div>
+
+</div>
+
+<!-- PESQUISA -->
+
+<div class="search">
+
+<div style="font-size:24px;">
+🔍
+</div>
+
+<input
+type="text"
+placeholder="Pesquisar vídeos, músicas e arquivos..."
+>
+
+</div>
+
+<!-- CARDS -->
+
+<div class="grid">
+
+<div class="card blue" onclick="showToast('Downloads carregados')">
+<div class="card-icon">⬇️</div>
+<h3>Downloads</h3>
+<p>Central inteligente</p>
+</div>
+
+<div class="card pink" onclick="showToast('Player iniciado')">
+<div class="card-icon">🎵</div>
+<h3>Música</h3>
+<p>Player avançado</p>
+</div>
+
+<div class="card purple" onclick="showToast('Biblioteca aberta')">
+<div class="card-icon">🎬</div>
+<h3>Vídeos</h3>
+<p>Biblioteca holográfica</p>
+</div>
+
+<div class="card yellow" onclick="showToast('Modo Turbo ativado')">
+<div class="card-icon">🚀</div>
+<h3>Modo Turbo</h3>
+<p>Otimização máxima</p>
+</div>
+
+<div class="card green" onclick="showToast('Scanner iniciado')">
+<div class="card-icon">🧹</div>
+<h3>Limpeza</h3>
+<p>Scanner inteligente</p>
+</div>
+
+<div class="card pink" onclick="showToast('Modo Gamer ativado')">
+<div class="card-icon">🎮</div>
+<h3>Modo Gamer</h3>
+<p>Performance máxima</p>
+</div>
+
+</div>
+
+<!-- PLAYER -->
+
+<div class="player">
+
+<div class="player-top">
+
+<div class="cover">
+
+<img src="https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=1000">
+
+<div class="overlay">
+▶
+</div>
+
+</div>
+
+<div class="info">
+
+<h2>Now Playing</h2>
+
+<h3>Cyber Future Remix</h3>
+
+<p>Turbina Pro Player</p>
+
+<div class="progress">
+
+<div class="bar">
+<div class="fill"></div>
+</div>
+
+<div class="time">
+<span>01:25</span>
+<span>03:45</span>
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="controls">
+
+<div onclick="showToast('Aleatório ativado')">
+🔀
+</div>
+
+<div onclick="showToast('Faixa anterior')">
+⏮
+</div>
+
+<div class="play" onclick="toggleMusic()" id="playBtn">
+▶
+</div>
+
+<div onclick="showToast('Próxima faixa')">
+⏭
+</div>
+
+<div onclick="showToast('Repetição ativada')">
+🔁
+</div>
+
+</div>
+
+</div>
+
+<!-- STATUS -->
+
+<div class="stats">
+
+<div class="stat" onclick="showToast('Bateria 81%')">
+
+<h4>BATERIA</h4>
+
+<div class="circle green-border">
+81%
+</div>
+
+<p>Carregando</p>
+
+</div>
+
+<div class="stat" onclick="showToast('RAM utilizada 58%')">
+
+<h4>RAM</h4>
+
+<div class="circle green-border">
+58%
+</div>
+
+<p>4.8 GB / 8 GB</p>
+
+</div>
+
+<div class="stat" onclick="showToast('CPU em 42°C')">
+
+<h4>CPU</h4>
+
+<div class="circle purple-border">
+42°C
+</div>
+
+<p>Temperatura</p>
+
+</div>
+
+<div class="stat" onclick="showToast('79GB utilizados')">
+
+<h4>ARMAZENAMENTO</h4>
+
+<div class="circle yellow-border">
+62%
+</div>
+
+<p>79.3 GB / 128 GB</p>
+
+</div>
+
+</div>
+
+<!-- DOWNLOADS -->
+
+<div class="downloads">
+
+<div class="download-header">
+
+<h2>
+Downloads em andamento
+</h2>
+
+<span onclick="showToast('Lista aberta')">
+Ver todos
+</span>
+
+</div>
+
+<div class="item">
+
+<div class="thumb">
+
+<img src="https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=1000">
+
+<div class="quality">
+4K
+</div>
+
+</div>
+
+<div class="item-info">
+
+<h3>
+Vídeo Ultra HD.mp4
+</h3>
+
+<p>
+128 MB / 177 MB • 12.4 MB/s
+</p>
+
+<div class="progress-mini">
+<div style="width:72%;"></div>
+</div>
+
+</div>
+
+<div class="pause" onclick="togglePause(this)">
+⏸
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- TOAST -->
+
+<div class="toast" id="toast"></div>
+
+<!-- MENU -->
+
+<div class="bottom">
+
+<div class="nav active" onclick="showToast('Início carregado')">
+
+<i>🏠</i>
+
+<span>Início</span>
+
+</div>
+
+<div class="nav" onclick="showToast('Explorar aberto')">
+
+<i>🧭</i>
+
+<span>Explorar</span>
+
+</div>
+
+<div class="nav" onclick="showToast('Downloads abertos')">
+
+<div class="badge">
+2
+</div>
+
+<i>⬇️</i>
+
+<span>Downloads</span>
+
+</div>
+
+<div class="nav" onclick="abrirConfig()">
+
+<i>⚙️</i>
+
+<span>Configurações</span>
+
+</div>
+
+</div>
+
+<!-- CONFIGURAÇÕES -->
+
+<div class="config-screen" id="configScreen">
+
+<div class="config-top">
+
+<h1>CONFIGURAÇÕES</h1>
+
+<div class="close-btn" onclick="fecharConfig()">
+✕
+</div>
+
+</div>
+
+<div class="config-title">
+Geral
+</div>
+
+<div class="config-box">
+
+<div class="config-item" onclick="showToast('Downloads configurados')">
+
+<div class="left-config">
+
+<div class="config-icon cyan">
+⬇
+</div>
+
+<div>
+
+<h3>Configurações de Download</h3>
+
+<p>Gerenciar preferências de download</p>
+
+</div>
+
+</div>
+
+<div>›</div>
+
+</div>
+
+<div class="config-item" onclick="showToast('Notificações configuradas')">
+
+<div class="left-config">
+
+<div class="config-icon pink">
+🔔
+</div>
+
+<div>
+
+<h3>Configurações de notificação</h3>
+
+<p>Gerencie suas notificações</p>
+
+</div>
+
+</div>
+
+<div>›</div>
+
+</div>
+
+<div class="config-item" onclick="showToast('Tema alterado')">
+
+<div class="left-config">
+
+<div class="config-icon purple">
+☾
+</div>
+
+<div>
+
+<h3>Tema</h3>
+
+<p>Escolha o tema do aplicativo</p>
+
+</div>
+
+</div>
+
+<div>›</div>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+function showToast(text){
+
+const toast =
+document.getElementById("toast");
+
+toast.innerText = text;
+
+toast.style.display = "block";
+
+setTimeout(()=>{
+
+toast.style.display = "none";
+
+},2200);
+
+}
+
+function abrirConfig(){
+
+document
+.getElementById("configScreen")
+.classList.add("active");
+
+}
+
+function fecharConfig(){
+
+document
+.getElementById("configScreen")
+.classList.remove("active");
+
+}
+
+let playing = false;
+
+function toggleMusic(){
+
+const btn =
+document.getElementById("playBtn");
+
+playing = !playing;
+
+if(playing){
+
+btn.innerHTML = "⏸";
+
+showToast("Tocando música");
+
+}else{
+
+btn.innerHTML = "▶";
+
+showToast("Música pausada");
+
+}
+
+}
+
+function togglePause(el){
+
+if(el.innerHTML === "⏸"){
+
+el.innerHTML = "▶";
+
+showToast("Download pausado");
+
+}else{
+
+el.innerHTML = "⏸";
+
+showToast("Download retomado");
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
